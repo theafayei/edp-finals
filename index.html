@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArtSpace</title>
+
+  <!-- Google Font: Dosis -->
+  <link href="https://fonts.googleapis.com/css2?family=Dosis:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== LOADING SCREEN ===================== -->
+  <!-- Load Event: shown on page load, star spins then falls away -->
+  <div id="loadingScreen" class="loading-screen">
+    <div class="loader-wrap">
+      <div class="loader-star" id="loaderStar">✦</div>
+      <p class="loader-text">ArtSpace</p>
+    </div>
+  </div>
+
+  <!-- ===================== FLOATING STARS CANVAS ===================== -->
+  <!-- Animated stars (small drifting + distinct glowing + zodiac dots) across full page -->
+  <canvas id="starsCanvas" class="stars-canvas"></canvas>
+
+  <!-- ===================== SIDEBAR ===================== -->
+  <div id="sidebar" class="sidebar">
+    <button id="closeSidebarBtn" class="sidebar-close" aria-label="Close sidebar">✕</button>
+    <nav class="sidebar-nav">
+      <a href="#hero"          class="sidebar-link">Home</a>
+      <a href="#gallery"       class="sidebar-link">Gallery</a>
+      <a href="#video-section" class="sidebar-link">Process</a>
+      <a href="#about"         class="sidebar-link">About</a>
+      <a href="#contact"       class="sidebar-link">Contact</a>
+    </nav>
+    <p class="sidebar-tagline">Cosmic Creatures.<br/>Hand-drawn &amp; Galaxy-born.</p>
+  </div>
+
+  <!-- Sidebar overlay backdrop -->
+  <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <!-- Hamburger + site name on left | circular star logo on right | no nav links -->
+  <header id="navbar" class="navbar">
+    <div class="nav-left">
+      <button id="menuBtn" class="menu-btn" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <span class="nav-wordmark">ArtSpace</span>
+    </div>
+    <div class="nav-logo-circle" aria-label="ArtSpace logo">✦</div>
+  </header>
+
+  <!-- ===================== PARALLAX SECTION ===================== -->
+  <!-- Obvious parallax: full-width star cover photo that moves slower than scroll -->
+  <div id="parallaxSection" class="parallax-section">
+    <div class="parallax-bg" id="parallaxBg">
+      <img
+        src="media/parallax-stars.jpg"
+        alt="A flowing field of stars in deep space"
+        class="parallax-img"
+        id="parallaxImg"
+        onerror="this.style.opacity='0'"
+      />
+    </div>
+    <div class="parallax-caption">✦ &nbsp; The Universe Awaits &nbsp; ✦</div>
+  </div>
+
+  <!-- ===================== HERO ===================== -->
+  <!-- Centered hero content -->
+  <section id="hero" class="hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow">A Digital Art Gallery</p>
+      <h1 class="hero-title">ArtSpace</h1>
+      <p class="hero-subtitle">Cosmic creatures drawn from the stars —<br/>each one a universe of its own.</p>
+      <a href="#gallery" class="hero-btn">Explore Gallery</a>
+    </div>
+  </section>
+
+  <!-- ===================== GALLERY ===================== -->
+  <section id="gallery" class="gallery-section">
+    <div class="section-header">
+      <h2 class="section-title">The Collection</h2>
+      <p class="section-subtitle">Six creatures born from the cosmos</p>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="mammal">Mammal</button>
+      <button class="filter-btn" data-filter="avian">Avian</button>
+      <button class="filter-btn" data-filter="aquatic">Aquatic</button>
+      <button class="filter-btn" data-filter="reptile">Reptile</button>
+    </div>
+
+    <!-- Clicking anywhere on the card image opens the lightbox -->
+    <div class="gallery-grid" id="galleryGrid">
+
+      <div class="art-card" data-category="mammal"
+           data-title="Cosmic Wolf"
+           data-desc="A wolf whose fur mirrors the Milky Way — each strand a streak of stardust frozen in motion."
+           data-src="media/art1.png">
+        <div class="card-img-wrap">
+          <img src="media/art1.png" alt="Cosmic Wolf" class="card-img" onerror="this.src=''" />
+          <div class="card-overlay-hint">Click to view</div>
+        </div>
+        <div class="card-info">
+          <h3 class="card-title">Cosmic Wolf</h3>
+          <span class="card-tag">Mammal</span>
+        </div>
+      </div>
+
+      <div class="art-card" data-category="avian"
+           data-title="Nebula Crane"
+           data-desc="Wings woven from gas clouds — the Nebula Crane drifts silently between dying stars."
+           data-src="media/art2.png">
+        <div class="card-img-wrap">
+          <img src="media/art2.png" alt="Nebula Crane" class="card-img" onerror="this.src=''" />
+          <div class="card-overlay-hint">Click to view</div>
+        </div>
+        <div class="card-info">
+          <h3 class="card-title">Nebula Crane</h3>
+          <span class="card-tag">Avian</span>
+        </div>
+      </div>
+
+      <div class="art-card" data-category="aquatic"
+           data-title="Galaxy Manta"
+           data-desc="Gliding through the void, the Galaxy Manta trails rings of light like a planet in flight."
+           data-src="media/art3.png">
+        <div class="card-img-wrap">
+          <img src="media/art3.png" alt="Galaxy Manta" class="card-img" onerror="this.src=''" />
+          <div class="card-overlay-hint">Click to view</div>
+        </div>
+        <div class="card-info">
+          <h3 class="card-title">Galaxy Manta</h3>
+          <span class="card-tag">Aquatic</span>
+        </div>
+      </div>
+
+      <div class="art-card" data-category="reptile"
+           data-title="Stellar Serpent"
+           data-desc="Its scales are constellations — the Stellar Serpent coils around entire solar systems."
+           data-src="media/art4.png">
+        <div class="card-img-wrap">
+          <img src="media/art4.png" alt="Stellar Serpent" class="card-img" onerror="this.src=''" />
+          <div class="card-overlay-hint">Click to view</div>
+        </div>
+        <div class="card-info">
+          <h3 class="card-title">Stellar Serpent</h3>
+          <span class="card-tag">Reptile</span>
+        </div>
+      </div>
+
+      <div class="art-card" data-category="mammal"
+           data-title="Void Fox"
+           data-desc="Half shadow, half aurora — the Void Fox exists only where light bends and fades."
+           data-src="media/art5.png">
+        <div class="card-img-wrap">
+          <img src="media/art5.png" alt="Void Fox" class="card-img" onerror="this.src=''" />
+          <div class="card-overlay-hint">Click to view</div>
+        </div>
+        <div class="card-info">
+          <h3 class="card-title">Void Fox</h3>
+          <span class="card-tag">Mammal</span>
+        </div>
+      </div>
+
+      <div class="art-card" data-category="avian"
+           data-title="Pulsar Owl"
+           data-desc="Its eyes pulse at 714 times per second — perfectly in sync with the Pulsar it was born from."
+           data-src="media/art6.png">
+        <div class="card-img-wrap">
+          <img src="media/art6.png" alt="Pulsar Owl" class="card-img" onerror="this.src=''" />
+          <div class="card-overlay-hint">Click to view</div>
+        </div>
+        <div class="card-info">
+          <h3 class="card-title">Pulsar Owl</h3>
+          <span class="card-tag">Avian</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== LIGHTBOX MODAL ===================== -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Artwork viewer">
+    <div class="lightbox-inner">
+      <button id="lightboxClose" class="lightbox-close" aria-label="Close">✕</button>
+      <div class="lightbox-img-wrap">
+        <img id="lightboxImg" src="" alt="" class="lightbox-img" />
+      </div>
+      <div class="lightbox-info">
+        <h3 id="lightboxTitle" class="lightbox-title"></h3>
+        <p  id="lightboxDesc"  class="lightbox-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== VIDEO SECTION ===================== -->
+  <section id="video-section" class="video-section">
+    <div class="section-header">
+      <h2 class="section-title">The Process</h2>
+      <p class="section-subtitle">Watch a piece come to life — from blank canvas to cosmic creature</p>
+    </div>
+
+    <div class="video-wrap">
+      <video id="processVideo" class="process-video" preload="metadata" poster="media/video-poster.png">
+        <source src="media/speedpaint.mp4" type="video/mp4" />
+        Your browser does not support HTML5 video.
+      </video>
+
+      <div class="video-controls" id="videoControls">
+        <button id="playPauseBtn" class="ctrl-btn" aria-label="Play">▶</button>
+        <div class="progress-bar-wrap" id="progressWrap">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <span id="videoTime" class="video-time">0:00</span>
+        <button id="muteBtn" class="ctrl-btn" aria-label="Mute">🔊</button>
+      </div>
+
+      <div id="videoStatus" class="video-status"></div>
+    </div>
+  </section>
+
+  <!-- ===================== ABOUT ===================== -->
+  <section id="about" class="about-section">
+    <div class="about-inner">
+      <div class="about-img-wrap" id="aboutImgWrap">
+        <img src="media/artist-photo.png" alt="Artist photo" class="about-img" onerror="this.style.opacity='0.3'" />
+        <div class="about-img-glow"></div>
+      </div>
+      <div class="about-text">
+        <p class="section-eyebrow">The Artist</p>
+        <h2 class="section-title left">About Me</h2>
+        <p class="about-body">
+          Hi! I'm the artist behind ArtSpace. I draw different species of animals and creatures — but with a twist: each one is reimagined as if it were born from the cosmos. Galaxy fur, nebula wings, constellation scales. My work explores what life might look like if it came from the stars.
+        </p>
+        <p class="about-body">
+          This gallery is a small window into that universe. Every piece is hand-drawn digitally, with care put into both the creature's anatomy and its cosmic elements.
+        </p>
+        <div class="about-tags">
+          <span>Digital Art</span>
+          <span>Cosmic Creatures</span>
+          <span>Galaxy Theme</span>
+          <span>Hand Drawn</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT ===================== -->
+  <section id="contact" class="contact-section">
+    <div class="section-header">
+      <h2 class="section-title">Get in Touch</h2>
+      <p class="section-subtitle">Have a question or commission in mind? Send a message.</p>
+    </div>
+
+    <form id="contactForm" class="contact-form" novalidate>
+      <div class="form-group">
+        <label for="nameInput">Name</label>
+        <input type="text" id="nameInput" name="name" placeholder="Your name" autocomplete="off" />
+        <span class="form-error" id="nameError"></span>
+      </div>
+      <div class="form-group">
+        <label for="emailInput">Email</label>
+        <input type="email" id="emailInput" name="email" placeholder="your@email.com" autocomplete="off" />
+        <span class="form-error" id="emailError"></span>
+      </div>
+      <div class="form-group">
+        <label for="messageInput">Message</label>
+        <textarea id="messageInput" name="message" placeholder="What's on your mind?" rows="5"></textarea>
+        <span class="form-error" id="messageError"></span>
+      </div>
+      <button type="submit" class="submit-btn">Send Message</button>
+      <p id="formSuccess" class="form-success"></p>
+    </form>
+  </section>
+
+
+  <footer class="footer">
+    <p>© 2026 ArtSpace · All artworks are original creations.</p>
+    <p class="footer-sub">Made with ✦ and stardust</p>
+  </footer>
+
+  <!-- Keyboard shortcut hint toast -->
+  <div id="kbToast" class="kb-toast">Press <kbd>←</kbd> to open menu &nbsp;·&nbsp; <kbd>ESC</kbd> to close</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
